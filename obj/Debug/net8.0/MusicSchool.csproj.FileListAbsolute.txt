@@ -140,4 +140,11 @@ C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\tr\M
 C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
-C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Vinicius\Desktop\Business\MusicSchool\MusicSchool\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
