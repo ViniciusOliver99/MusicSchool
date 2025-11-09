@@ -6,6 +6,15 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+        policy
+            .AllowAnyOrigin()    // permite qualquer domínio (http://127.0.0.1:5500, etc)
+            .AllowAnyMethod()    // permite GET, POST, PUT, DELETE
+            .AllowAnyHeader());  // permite cabeçalhos personalizados
+});
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -43,12 +52,14 @@ builder.Services.AddAuthentication(options =>
 });
 
 builder.Services.AddAuthorization();
-
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+
+
 
 // Roles
 using (var scope = app.Services.CreateScope())
@@ -63,6 +74,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseCors("AllowAll");
 
 app.UseHttpsRedirection();
 

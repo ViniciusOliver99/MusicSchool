@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Guitar - Cursos de Violão e Guitarra</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #181818;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 { font-size: 1.8rem; color: #f6c90e; }
+
+    nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #f6c90e; }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1350&q=80') center/cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .hero p { font-size: 1.2rem; margin: 15px 0; }
+
+    .btn {
+      background-color: #f6c90e;
+      color: #000;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: #ffe45c;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 80px 20px;
+      text-align: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background-color: #1c1c1c;
+      border-radius: 15px;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(246,201,14,0.4);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* Avaliações */
+    .reviews {
+      background-color: #181818;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-container {
+      display: flex;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      margin-top: 40px;
+    }
+
+    .review {
+      background-color: #1c1c1c;
+      border-radius: 15px;
+      padding: 25px;
+      min-width: 300px;
+      max-width: 300px;
+      margin: 0 15px;
+      text-align: center;
+      transition: 0.3s;
+      flex-shrink: 0;
+    }
+
+    .review:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(246,201,14,0.4);
+    }
+
+    .review img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #f6c90e;
+    }
+
+    .review h4 {
+      color: #f6c90e;
+      margin-bottom: 8px;
+    }
+
+    .review p {
+      font-style: italic;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      color: #f6c90e;
+      cursor: pointer;
+      user-select: none;
+      background-color: rgba(0,0,0,0.4);
+      padding: 10px;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .arrow:hover {
+      background-color: rgba(246,201,14,0.6);
+      color: #000;
+    }
+
+    .arrow.left { left: 10px; }
+    .arrow.right { right: 10px; }
+
+    /* Preço Promoção */
+    .promo {
+      background-color: #f6c90e;
+      color: #000;
+      padding: 30px 20px;
+      border-radius: 15px;
+      margin-bottom: 50px;
+      animation: pulse 2s infinite;
+    }
+
+    .promo h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .promo p {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px rgba(246,201,14,0.4); }
+      50% { box-shadow: 0 0 25px rgba(246,201,14,0.8); }
+      100% { box-shadow: 0 0 10px rgba(246,201,14,0.4); }
+    }
+
+    /* Formulário */
+    .form-section {
+      background-color: #1a1a1a;
+      padding: 80px 20px;
+      border-top: 3px solid #f6c90e;
+    }
+
+    .form-section h2 {
+      color: #f6c90e;
+      margin-bottom: 20px;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      box-shadow: 0 0 8px rgba(246,201,14,0.7);
+    }
+
+    footer {
+      background-color: #101010;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 2rem; }
+      .review { min-width: 85%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Easy Guitar</h1>
+    <nav>
+      <a href="#cursos">Cursos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#cadastro">Cadastro</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Aprenda Violão e Guitarra do Zero!</h2>
+    <p>Transforme sua paixão em habilidade com nossos cursos completos e acessíveis.</p>
+    <a href="#cursos" class="btn">Quero Começar Agora</a>
+  </section>
+
+  <section id="cursos">
+    <h2>Nossos Cursos</h2>
+    <div class="courses">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80" alt="Curso de Violão">
+        <h3>Curso de Violão</h3>
+        <p>Aprenda desde os acordes básicos até músicas completas. Ideal para iniciantes.</p>
+        <button class="btn" onclick="inscrever('violao')">Quero Aprender Violão</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="Curso de Guitarra">
+        <h3>Curso de Guitarra</h3>
+        <p>Domine solos, riffs e técnicas que vão levar seu som a outro nível.</p>
+        <button class="btn" onclick="inscrever('guitarra')">Quero Aprender Guitarra</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" class="reviews">
+    <h2>O que nossos alunos dizem</h2>
+    <span class="arrow left" onclick="moverCarrossel(-1)">&#10094;</span>
+    <span class="arrow right" onclick="moverCarrossel(1)">&#10095;</span>
+    <div class="review-container" id="carrossel">
+      <div class="review"><img src="https://randomuser.me/api/portraits/men/32.jpg"><h4>Lucas Ribeiro</h4><p>“O curso é incrível! Já toco várias músicas.”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/women/44.jpg"><h4>Mariana Silva</h4><p>“Os professores são ótimos, super recomendo.”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/men/58.jpg"><h4>Pedro Lima</h4><p>“Aprendi guitarra em poucas semanas!”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/women/65.jpg"><h4>Fernanda Alves</h4><p>“Aulas bem explicadas e conteúdo prático.”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/men/19.jpg"><h4>João Costa</h4><p>“Nunca pensei que seria tão fácil aprender.”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/women/20.jpg"><h4>Camila Rocha</h4><p>“Meu som melhorou demais depois do curso.”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/men/48.jpg"><h4>Eduardo Martins</h4><p>“A plataforma é linda e muito intuitiva.”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/women/28.jpg"><h4>Julia Fernandes</h4><p>“Aprendi meus primeiros acordes rapidamente!”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/men/23.jpg"><h4>Felipe Souza</h4><p>“O método é leve e divertido.”</p></div>
+      <div class="review"><img src="https://randomuser.me/api/portraits/women/51.jpg"><h4>Patrícia Gomes</h4><p>“Recomendo demais, curso sensacional!”</p></div>
+    </div>
+  </section>
+
+  <!-- 🟡 SEÇÃO DE PROMOÇÃO -->
+  <section class="promo">
+    <h2>🎸 OFERTA ESPECIAL!</h2>
+    <p>De <s>R$559</s> por apenas <strong>R$279</strong> — Curso de <strong>Violão + Guitarra</strong> juntos!</p>
+    <p>💥 Promoção por tempo limitado. Garanta já sua vaga!</p>
+  </section>
+
+  <section id="cadastro" class="form-section">
+    <h2>Crie Sua Conta E Começe Agora</h2>
+    <form id="formCadastro" onsubmit="enviarFormulario(event)">
+      <input type="text" id="nome" placeholder="Nome completo" required>
+      <input type="email" id="email" placeholder="E-mail" required>
+      <input type="tel" id="celular" placeholder="Número de celular" required>
+      <button type="submit" class="btn">Enviar Cadastro</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>📧 Contato: contato@easyguitar.com.br</p>
+    <p>© 2025 Easy Guitar - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    function inscrever(curso) {
+      const nomeCurso = curso === 'violao' ? 'Violão' : 'Guitarra';
+      document.querySelector("#cadastro").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        alert(`🎶 Você escolheu o curso de ${nomeCurso}! Preencha o cadastro abaixo para saber mais.`);
+      }, 800);
+    }
+
+    function enviarFormulario(event) {
+      event.preventDefault();
+      const nome = document.getElementById("nome").value;
+      const email = document.getElementById("email").value;
+      const celular = document.getElementById("celular").value;
+      alert(`✅ Obrigado, ${nome}! Recebemos seu cadastro (${email} / ${celular}). Em breve entraremos em contato!`);
+      document.getElementById("formCadastro").reset();
+    }
+
+    let scrollPos = 0;
+    const carrossel = document.getElementById("carrossel");
+    const cardWidth = 330;
+
+    function moverCarrossel(direcao) {
+      scrollPos += direcao * cardWidth * 3;
+      if (scrollPos < 0) scrollPos = 0;
+      if (scrollPos > carrossel.scrollWidth - carrossel.clientWidth)
+        scrollPos = carrossel.scrollWidth - carrossel.clientWidth;
+      carrossel.scrollTo({ left: scrollPos, behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>

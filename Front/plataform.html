@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Guitar - Plataforma de Aulas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== MENU LATERAL ===== */
+    .sidebar {
+      width: 250px;
+      background-color: #181818;
+      padding: 20px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h1 {
+      color: #f6c90e;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .sidebar button {
+      background: none;
+      border: none;
+      color: #fff;
+      text-align: left;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+
+    .sidebar button:hover,
+    .sidebar button.active {
+      background-color: #f6c90e;
+      color: #000;
+    }
+
+    /* ===== CONTEÚDO ===== */
+    .content {
+      margin-left: 250px;
+      padding: 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .video-container {
+      background-color: #1c1c1c;
+      border-radius: 15px;
+      padding: 20px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .video-container img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .lesson-title {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #f6c90e;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 800px;
+      margin-top: 20px;
+    }
+
+    .controls button {
+      background-color: #f6c90e;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .controls button:hover {
+      background-color: #ffe45c;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    /* ===== FORMULÁRIO DE DÚVIDAS ===== */
+    .duvidas-container,
+    .lista-container {
+      background-color: #1c1c1c;
+      padding: 30px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .duvidas-container h2,
+    .lista-container h2 {
+      color: #f6c90e;
+      margin-bottom: 20px;
+    }
+
+    .duvidas-container input,
+    .duvidas-container textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .duvidas-container textarea {
+      height: 150px;
+      resize: none;
+    }
+
+    .duvidas-container button {
+      background-color: #f6c90e;
+      color: #000;
+      font-weight: bold;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .duvidas-container button:hover {
+      background-color: #ffe45c;
+    }
+
+    .lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .lista button {
+      width: 100%;
+      text-align: left;
+      background-color: #292929;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .lista button:hover {
+      background-color: #f6c90e;
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 200px; }
+      .content { margin-left: 200px; padding: 20px; }
+      .video-container img { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== MENU LATERAL ===== -->
+  <div class="sidebar">
+    <h1>Easy Guitar</h1>
+    <button class="active" onclick="trocarCurso('violao', event)">🎵 Curso de Violão</button>
+    <button onclick="trocarCurso('guitarra', event)">⚡ Curso de Guitarra</button>
+    <button onclick="abrirCifras(event)">🎼 Cifras</button>
+    <button onclick="abrirTablaturas(event)">🎸 Tablaturas</button>
+    <button onclick="abrirDuvidas(event)">❓ Dúvidas</button>
+  </div>
+
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <div class="content" id="main-content">
+    <div class="video-container" id="videoContainer">
+      <h2 class="lesson-title">Aula 01 - Introdução ao Violão</h2>
+      <img id="videoFrame" src="https://images.unsplash.com/photo-1602416012694-1b4a2b2a381d?auto=format&fit=crop&w=1200&q=80" alt="Aula Atual">
+    </div>
+
+    <div class="controls" id="controls">
+      <button onclick="aulaAnterior()">⬅ Aula Anterior</button>
+      <button onclick="proximaAula()">Próxima Aula ➡</button>
+    </div>
+
+    <footer>© 2025 Easy Guitar - Plataforma de Aulas Online</footer>
+  </div>
+
+  <script>
+
+    // Impede acesso sem login
+    const token = localStorage.getItem("token");
+    if (!token) {
+        window.location.href = "login.html"; // redireciona se não estiver logado
+    }
+
+
+    // ===== IMAGENS FIXAS =====
+    const imagensViolao = [
+      "https://images.unsplash.com/photo-1602416012694-1b4a2b2a381d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1529400971008-f566de0e6dfc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581368129339-0e8ee31f9c3f?auto=format&fit=crop&w=1200&q=80"
+    ];
+
+    const imagensGuitarra = [
+      "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1616531770197-8ce59a07e5cd?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1508182311256-e3f7d6a9a6f0?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1513105737059-ff0cf0580b1d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1510910054138-dce0b1b1f1b3?auto=format&fit=crop&w=1200&q=80"
+    ];
+
+    const cursos = {
+      violao: {
+        titulo: "Violão",
+        aulas: Array.from({ length: 50 }, (_, i) => ({
+          titulo: `Aula ${String(i + 1).padStart(2, '0')} - Violão`,
+          imagem: imagensViolao[i % imagensViolao.length]
+        }))
+      },
+      guitarra: {
+        titulo: "Guitarra",
+        aulas: Array.from({ length: 50 }, (_, i) => ({
+          titulo: `Aula ${String(i + 1).padStart(2, '0')} - Guitarra`,
+          imagem: imagensGuitarra[i % imagensGuitarra.length]
+        }))
+      }
+    };
+
+    let cursoAtual = 'violao';
+    let aulaAtual = 0;
+
+    function trocarCurso(nome, event) {
+      cursoAtual = nome;
+      aulaAtual = 0;
+
+      document.querySelectorAll('.sidebar button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      mostrarAulas();
+    }
+
+    function mostrarAulas() {
+      const curso = cursos[cursoAtual];
+      const aula = curso.aulas[aulaAtual];
+
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="video-container" id="videoContainer">
+          <h2 class="lesson-title">${aula.titulo}</h2>
+          <img id="videoFrame" src="${aula.imagem}" alt="Aula Atual">
+        </div>
+        <div class="controls" id="controls">
+          <button onclick="aulaAnterior()">⬅ Aula Anterior</button>
+          <button onclick="proximaAula()">Próxima Aula ➡</button>
+        </div>
+        <footer>© 2025 Easy Guitar - Plataforma de Aulas Online</footer>
+      `;
+    }
+
+    function proximaAula() {
+      const curso = cursos[cursoAtual];
+      if (aulaAtual < curso.aulas.length - 1) {
+        aulaAtual++;
+        mostrarAulas();
+      } else {
+        alert("🎉 Você concluiu todas as aulas deste curso!");
+      }
+    }
+
+    function aulaAnterior() {
+      if (aulaAtual > 0) {
+        aulaAtual--;
+        mostrarAulas();
+      }
+    }
+
+    // ===== SEÇÃO DÚVIDAS =====
+    function abrirDuvidas(event) {
+      selecionarBotao(event);
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="duvidas-container">
+          <h2>❓ Envie sua Dúvida</h2>
+          <p>Tem alguma dúvida sobre as aulas? Escreva aqui e entraremos em contato!</p>
+          <input type="email" placeholder="Seu e-mail" required>
+          <textarea placeholder="Digite sua dúvida aqui..."></textarea>
+          <button onclick="enviarDuvida()">Enviar</button>
+        </div>
+        <footer>© 2025 Easy Guitar - Plataforma de Aulas Online</footer>
+      `;
+    }
+
+    function enviarDuvida() {
+      alert("📨 Sua dúvida foi enviada com sucesso! Responderemos em breve.");
+    }
+
+    // ===== CIFRAS =====
+    function abrirCifras(event) {
+      selecionarBotao(event);
+      const lista = Array.from({ length: 30 }, (_, i) => `<button onclick="baixarPDF('Cifra ${i + 1}')">🎵 Cifra ${i + 1}</button>`).join('');
+      document.getElementById('main-content').innerHTML = `
+        <div class="lista-container">
+          <h2>🎼 Lista de Cifras</h2>
+          <div class="lista">${lista}</div>
+        </div>
+        <footer>© 2025 Easy Guitar - Plataforma de Aulas Online</footer>
+      `;
+    }
+
+    // ===== TABLATURAS =====
+    function abrirTablaturas(event) {
+      selecionarBotao(event);
+      const lista = Array.from({ length: 30 }, (_, i) => `<button onclick="baixarPDF('Tablatura ${i + 1}')">🎸 Tablatura ${i + 1}</button>`).join('');
+      document.getElementById('main-content').innerHTML = `
+        <div class="lista-container">
+          <h2>🎸 Lista de Tablaturas</h2>
+          <div class="lista">${lista}</div>
+        </div>
+        <footer>© 2025 Easy Guitar - Plataforma de Aulas Online</footer>
+      `;
+    }
+
+    function baixarPDF(nome) {
+      alert(`📥 ${nome} baixado com sucesso!`);
+    }
+
+    // ===== UTIL =====
+    function selecionarBotao(event) {
+      document.querySelectorAll('.sidebar button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    mostrarAulas();
+  </script>
+
+</body>
+</html>
